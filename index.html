@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplicación de Notas</title>
+    <link rel="icon" href="/img/buscar.png" type="image/png">
+    <meta name="description" content="Aplicación web para gestionar notas, con funcionalidades de búsqueda, organización por carpetas y categorías, y edición enriquecida.">
+    <meta name="keywords" content="notas, gestión de notas, aplicación web, organización, edición enriquecida">
+    <meta name="author" content="Cristian R. Sanchez">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- =================== HEADER =================== -->
+        <header class="app-header">
+            <div class="header-content">
+            <h1><i class="fas fa-book"></i> Mis Notas</h1>
+                <button id="new-note-btn" class="btn primary">
+                    <i class="fas fa-plus"></i>
+                    <span>Nueva Nota</span>
+                </button>
+            </div>
+        </header>
+        
+        <!-- =================== CONTENIDO PRINCIPAL =================== -->
+        <div class="main-content">
+            <!-- ===== SIDEBAR ===== -->
+            <aside class="sidebar">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="search-notes" placeholder="Buscar notas..." aria-label="Buscar notas">
+                </div>
+                <div class="notes-list" id="notes-list" role="list">
+                    <!-- Las notas se cargarán aquí -->
+                </div>
+            </aside>
+            
+            <!-- ===== EDITOR DE NOTAS ===== -->
+            <section class="note-editor">
+                <!-- Toolbar -->
+                <div class="toolbar" role="toolbar" aria-label="Herramientas de formato">
+                    <div class="toolbar-left">
+                        <div class="toolbar-group">
+                            <button data-command="bold" title="Negrita" aria-label="Negrita"><i class="fas fa-bold"></i></button>
+                            <button data-command="italic" title="Cursiva" aria-label="Cursiva"><i class="fas fa-italic"></i></button>
+                            <button data-command="underline" title="Subrayado" aria-label="Subrayado"><i class="fas fa-underline"></i></button>
+                            <button data-command="strikeThrough" title="Tachado" aria-label="Tachado"><i class="fas fa-strikethrough"></i></button>
+                        </div>
+                        <div class="toolbar-group">
+                            <button data-command="code" title="Bloque de código" aria-label="Bloque de código"><i class="fas fa-code"></i></button>
+                            <select id="heading-select" title="Encabezado" aria-label="Seleccionar nivel de encabezado">
+                            <option value="">Normal</option>
+                            <option value="h1">Título 1</option>
+                            <option value="h2">Título 2</option>
+                            <option value="h3">Título 3</option>
+                        </select>
+                            <input type="color" id="text-color" title="Color de texto" aria-label="Seleccionar color de texto">
+                        </div>
+                    </div>
+                    <div class="toolbar-right">
+                        <button id="manage-folders-btn" class="toolbar-btn" title="Gestionar carpetas" aria-label="Gestionar carpetas">
+                            <i class="fas fa-folder-open"></i>
+                            <span>Carpetas</span>
+                        </button>
+                        <button id="manage-categories-btn" class="toolbar-btn" title="Gestionar categorías" aria-label="Gestionar categorías">
+                            <i class="fas fa-tags"></i>
+                            <span>Categorías</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Título y metadatos -->
+                <div class="note-header">
+                    <input type="text" id="note-title" placeholder="Título de la nota" class="note-title-input">
+                <div class="note-metadata">
+                    <div class="metadata-field">
+                        <label for="note-folder"><i class="fas fa-folder"></i> Carpeta:</label>
+                            <select id="note-folder" class="metadata-select">
+                            <option value="General">General</option>
+                            <option value="new">+ Nueva carpeta</option>
+                        </select>
+                            <input type="text" id="new-folder-input" placeholder="Nueva carpeta" class="metadata-input">
+                    </div>
+                    <div class="metadata-field">
+                        <label for="note-category"><i class="fas fa-tag"></i> Categoría:</label>
+                            <select id="note-category" class="metadata-select">
+                            <option value="Sin categoría">Sin categoría</option>
+                            <option value="new">+ Nueva categoría</option>
+                        </select>
+                            <input type="text" id="new-category-input" placeholder="Nueva categoría" class="metadata-input">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Área editable -->
+                <div id="note-content" contenteditable="true" class="editable-area" role="textbox" aria-label="Contenido de la nota"></div>
+                
+                <!-- Acciones -->
+                <div class="editor-actions">
+                    <button id="save-note" class="btn primary">
+                        <i class="fas fa-save"></i>
+                        <span>Guardar</span>
+                    </button>
+                    <button id="delete-note" class="btn danger">
+                        <i class="fas fa-trash"></i>
+                        <span>Eliminar</span>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- =================== MODAL DE GESTIÓN =================== -->
+    <div id="modal" class="modal" role="dialog" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+            <h2 id="modal-title">Gestionar carpetas</h2>
+                <button class="close" aria-label="Cerrar">&times;</button>
+            </div>
+            <div class="modal-body">
+                <textarea id="modal-textarea" rows="10" placeholder="Una por línea" class="modal-textarea"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button id="modal-save" class="btn primary">
+                    <i class="fas fa-save"></i>
+                    <span>Guardar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+
+    <!-- Toast feedback visual -->
+    <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+    <!-- Loader overlay -->
+    <div id="loader-overlay" class="loader-overlay" role="progressbar" aria-label="Cargando">
+        <div class="loader"></div>
+    </div>
+</body>
+</html>

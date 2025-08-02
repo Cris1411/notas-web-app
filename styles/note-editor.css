@@ -1,0 +1,276 @@
+.note-editor {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--surface-color);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-md);
+    margin: var(--spacing-sm);
+    overflow-y: auto;      /* Permite scroll interno */
+    max-height: 90vh;      /* Ajusta según tu diseño */
+}
+
+/* Toolbar */
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background-color: var(--surface-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.toolbar-left {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.toolbar-group {
+    display: flex;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs);
+    border-radius: var(--border-radius-sm);
+    background-color: var(--background-color);
+}
+
+.toolbar select {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border: none;
+    background: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-radius: var(--border-radius-sm);
+}
+
+.toolbar input[type="color"] {
+    width: 32px;
+    height: 32px;
+    padding: 2px;
+    border: none;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+}
+
+.toolbar-right {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+/* Note Header */
+.note-header {
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.note-title-input {
+    width: 100%;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+    border: none;
+    background: none;
+    padding: var(--spacing-sm) 0;
+}
+
+.note-title-input:focus {
+    outline: none;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.note-metadata {
+    display: flex;
+    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+}
+
+.metadata-field {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.metadata-field label {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.metadata-select {
+    min-width: 150px;
+}
+
+.metadata-input {
+    display: none;
+}
+
+.metadata-input.active {
+    display: block;
+}
+
+/* Editable Area */
+.editable-area {
+    flex: 1;
+    padding: var(--spacing-md);
+    overflow-y: auto;
+    min-height: 300px;
+    line-height: 1.6;
+}
+
+.editable-area:focus {
+    outline: none;
+}
+
+.editable-area h1 {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.editable-area h2 {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.editable-area h3 {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.editable-area p {
+    margin-bottom: var(--spacing-md);
+}
+
+.editable-area code {
+    background-color: var(--background-color);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--border-radius-sm);
+    font-family: monospace;
+}
+
+/* Editor Actions */
+.editor-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    border-top: 1px solid var(--border-color);
+    background-color: var(--surface-color);
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+}
+
+.editor-actions .btn {
+    flex: 1;
+    justify-content: center;
+}
+
+/* Code Blocks */
+.code-block {
+    margin: var(--spacing-md) 0;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    background-color: var(--background-color);
+    transition: all 0.3s ease;
+}
+
+.code-block:hover {
+    border-color: var(--text-secondary);
+    box-shadow: var(--shadow-sm);
+}
+
+.code-toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs);
+    background-color: var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm) var(--border-radius-sm) 0 0;
+}
+
+.code-lang-select {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    background-color: var(--surface-color);
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+.code-expand-btn,
+.code-copy-btn {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    background-color: var(--surface-color);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.code-expand-btn:hover,
+.code-copy-btn:hover {
+    background-color: var(--background-color);
+    border-color: var(--text-secondary);
+}
+
+.code-area {
+    margin: 0;
+    padding: var(--spacing-md);
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    white-space: pre;
+    overflow-x: auto;
+    max-height: 300px;
+    transition: max-height 0.3s ease;
+    line-height: 1.4;
+    tab-size: 4;
+    background-color: var(--background-color);
+    color: var(--text-primary);
+    outline: none;
+}
+
+.code-block.expanded .code-area {
+    max-height: none;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .note-editor {
+        margin-right: 0;
+        margin-left: 0.2rem;
+    }
+}
+
+@media (max-width: 900px) {
+    .note-editor {
+        margin: 0;
+        border-radius: 0;
+    }
+    
+    .editable-area, 
+    .editor-actions, 
+    .note-metadata {
+        padding: var(--spacing-sm);
+    }
+}
+
+@media (max-width: 600px) {
+    .note-editor {
+        font-size: 0.98em;
+    }
+    
+    .note-title-input {
+        font-size: 1.2rem;
+        padding: var(--spacing-xs);
+    }
+    
+    .editable-area {
+        min-height: 120px;
+        padding: var(--spacing-xs);
+    }
+    
+    .note-metadata, 
+    .editor-actions {
+        padding: var(--spacing-xs);
+    }
+}
